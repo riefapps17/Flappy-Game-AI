@@ -1,0 +1,6 @@
+{
+  "name": "Burung Flappy",
+  "description": "Game Boy Classic Edition 2.5D retro pixel flyer with procedural terrain, weather storms, boss hazards, pilot shop, chiptune synth, and Google Sheets leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
