@@ -1,38 +1,17 @@
 package com.example.ui.theme
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.staticCompositionLocalOf
+import android.content.res.Configuration
+import androidx.appcompat.app.AppCompatDelegate
+import com.example.ui.GameCanvas
+import com.example.ui.MainActivity
 
-val LocalGameBoyPalette = staticCompositionLocalOf { GameBoyPalettes.ORIGINAL }
-
-@Composable
-fun BurungFlappyTheme(
-    palette: GameBoyPalette = GameBoyPalettes.ORIGINAL,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = lightColorScheme(
-        primary = palette.black,
-        onPrimary = palette.bg,
-        secondary = palette.dark,
-        onSecondary = palette.bg,
-        tertiary = palette.light,
-        onTertiary = palette.black,
-        background = palette.bg,
-        onBackground = palette.black,
-        surface = palette.light,
-        onSurface = palette.black,
-        surfaceVariant = palette.dark,
-        onSurfaceVariant = palette.bg
-    )
-
-    CompositionLocalProvider(LocalGameBoyPalette provides palette) {
-        MaterialTheme(
-            colorScheme = colorScheme,
-            typography = Typography,
-            content = content
-        )
+// ⚠️ Tambahkan theme fullscreen & orientasi landscape default
+@DrawableRes
+fun AppCompatDelegate.setLandScapeFullscreen() {
+    // Force landscape di sini jika perlu secara program (meski manifest sudah set)
+    configuration?.let {
+        if (it.orientation != Configuration.ORIENTATION_LANDSCAPE) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
+        }
     }
 }
